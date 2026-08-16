@@ -1,30 +1,19 @@
 from suit import Suit
-from card import Card
-from hand import Hand
+from game import Game
+from bots.GreedyBot.GreedyBot import GreedyBot
 
-copas = Suit("Copas", "H", "vermelho")
-ouros = Suit("Ouros", "D", "vermelho")
-espadas = Suit("Espadas", "S", "preto")
-paus = Suit("Paus", "C", "preto")
+Suit('Copas', 'H', 'vermelho')
+Suit('Ouros', 'D', 'vermelho')
+Suit('Espadas', 'S', 'preto')
+Suit('Paus', 'C', 'preto')
 
-def make_hand(cartas):
-    h = Hand()
-    for valor, naipe in cartas:
-        h.add_carta(Card(naipe, valor))
-    return h
+my_game = Game([
+    (GreedyBot, 'Ganancioso 1'),
+    (GreedyBot, 'Ganancioso 2'),
+])
+my_game.run()
 
-testes = [
-    ("PAIR",           [(5,copas),(5,ouros),(9,espadas),(11,paus),(13,copas)]),
-    ("TWO_PAIR",       [(5,copas),(5,ouros),(9,espadas),(9,paus),(13,copas)]),
-    ("THREE_OF_A_KIND",[(5,copas),(5,ouros),(5,espadas),(9,paus),(13,copas)]),
-    ("STRAIGHT",       [(4,copas),(5,ouros),(6,espadas),(7,paus),(8,copas)]),
-    ("FLUSH",          [(2,copas),(5,copas),(9,copas),(11,copas),(13,copas)]),
-    ("FULL_HOUSE",     [(5,copas),(5,ouros),(5,espadas),(9,paus),(9,copas)]),
-    ("FOUR_OF_A_KIND", [(5,copas),(5,ouros),(5,espadas),(5,paus),(9,copas)]),
-    ("STRAIGHT_FLUSH", [(4,copas),(5,copas),(6,copas),(7,copas),(8,copas)]),
-]
+for bot in my_game.bots:
+    print(bot.name, '->', bot.hand, '=', my_game.get_final_score(bot), 'pontos')
 
-for esperado, cartas in testes:
-    h = make_hand(cartas)
-    obtido = h.get_hand_category()
-    print(esperado, "->", obtido, "OK" if obtido == esperado else "FALHOU")
+print('Vencedor:', my_game.get_winner().name)

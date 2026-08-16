@@ -5,7 +5,7 @@ class Hand:
         self.cards = []
         self.closed = False
 
-    def add_carta(self, card):
+    def add_card(self, card):
         if not self.closed and len(self.cards) < 5:
             self.cards.append(card)
             self.is_hand_full()
